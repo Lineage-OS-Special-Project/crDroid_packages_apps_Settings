@@ -145,6 +145,13 @@
         android:fragment="com.android.settings.security.AutoRebootFragment"
         settings:controller="com.android.settings.security.AutoRebootPreferenceController" />
 
+    <SwitchPreferenceCompat
+        android:order="226"
+        android:key="losp_lockscreen_camera"
+        android:title="@string/lockscreen_camera_title"
+        android:summary="@string/lockscreen_camera_summary"
+        settings:controller="com.android.settings.security.LockscreenCameraPreferenceController" />
+
     <Preference
         android:order="230"
         android:key="content_protection_preference"

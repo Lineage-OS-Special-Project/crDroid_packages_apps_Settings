@@ -36,4 +36,7 @@
         <item>172800000</item>
         <item>259200000</item>
     </string-array>
+
+    <string name="lockscreen_camera_title">Camera on lock screen</string>
+    <string name="lockscreen_camera_summary">Open the camera from the lock screen without unlocking</string>
 </resources>
