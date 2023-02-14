@@ -139,6 +139,13 @@
         android:title="@string/security_header" />
 
     <Preference
+        android:order="225"
+        android:key="losp_auto_reboot"
+        android:title="@string/auto_reboot_title"
+        android:fragment="com.android.settings.security.AutoRebootFragment"
+        settings:controller="com.android.settings.security.AutoRebootPreferenceController" />
+
+    <Preference
         android:order="230"
         android:key="content_protection_preference"
         android:title="@string/content_protection_preference_title"
