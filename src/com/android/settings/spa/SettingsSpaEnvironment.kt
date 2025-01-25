@@ -135,6 +135,7 @@ open class SettingsSpaEnvironment(context: Context) : SpaEnvironment(context) {
                 WifiPrivacyPageProvider,
                 PrintSettingsPageProvider,
                 ForceDarkAppExceptionsPageProvider,
+                com.android.settings.applications.AswAdapterManagePlayIntegrityApi.makeAppListPageProvider(),
             )
             .runIfComputerControlEnabled {
                 plus(
