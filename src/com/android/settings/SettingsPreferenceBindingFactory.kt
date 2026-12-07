@@ -17,7 +17,7 @@
 package com.android.settings
 
 import androidx.preference.Preference
-import com.android.crdroid.utils.IconTinterUtils
+import com.android.losp.utils.IconTinterUtils
 import com.android.settings.restriction.PreferenceRestrictionMixin
 import com.android.settings.restriction.getRestrictionEnforcedAdmin
 import com.android.settings.restriction.hasBaseUserRestriction
