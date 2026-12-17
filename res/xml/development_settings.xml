@@ -66,6 +66,11 @@
             android:summary="@string/keep_screen_on_summary"
             settings:useAdditionalSummary="true" />
 
+        <SwitchPreferenceCompat
+            android:key="stay_awake_no_dim"
+            android:title="@string/stay_awake_no_dim_title"
+            android:summary="@string/stay_awake_no_dim_summary" />
+
         <ListPreference
             android:key="hdcp_checking"
             android:title="@string/hdcp_checking_title"
