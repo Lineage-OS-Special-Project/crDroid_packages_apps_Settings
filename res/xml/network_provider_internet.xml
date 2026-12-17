@@ -117,4 +117,11 @@
         android:summary="@string/cellular_security_summary"
         android:order="30"
         settings:controller="com.android.settings.network.CellularSecurityPreferenceController"/>
+
+    <SwitchPreferenceCompat
+        android:key="connectivity_checks"
+        android:title="@string/connectivity_checks_title"
+        android:summary="@string/connectivity_checks_summary"
+        android:order="35"
+        settings:controller="com.android.settings.network.ConnectivityChecksPreferenceController"/>
 </PreferenceScreen>

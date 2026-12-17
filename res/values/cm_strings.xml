@@ -191,4 +191,8 @@
     <string name="face_enrolling_close_to_continue">Fold phone during setup</string>
     <string name="face_enrolling_close_to_continue_description">The phone must be folded to set up or use Face Unlock</string>
     <string name="face_enrolling_do_it_later">Do it later</string>
+
+    <!-- Internet connectivity checks -->
+    <string name="connectivity_checks_title">Internet connectivity checks</string>
+    <string name="connectivity_checks_summary">Ask a Google server if the network has internet. When off, nothing is sent, but sign-in pages of hotel or airport Wi-Fi do not open by themselves.</string>
 </resources>
