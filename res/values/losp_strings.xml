@@ -2,4 +2,8 @@
 <resources>
     <string name="losp_modcenter_title">LOSP ModCenter</string>
     <string name="losp_modcenter_summary">Precision control for your device</string>
+
+    <!-- Developer options: Stay awake, do not dim -->
+    <string name="stay_awake_no_dim_title">Do not dim display</string>
+    <string name="stay_awake_no_dim_summary">While Stay awake is on, keep the screen at full brightness instead of dimming it</string>
 </resources>
