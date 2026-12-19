@@ -654,6 +654,7 @@
         <item>@string/color_mode_option_boosted</item>
         <item>@string/color_mode_option_saturated</item>
         <item>@string/color_mode_option_automatic</item>
+        <item>@string/color_mode_option_desaturated</item>
     </string-array>
 
     <!-- Display settings screen, Color mode options. Must be the same length and order as
@@ -664,6 +665,7 @@
         <item>1</item>
         <item>2</item>
         <item>3</item>
+        <item>64</item>
     </integer-array>
 
     <!-- App aspect ratio settings screen, user aspect ratio override options. Must be the same

@@ -6,4 +6,12 @@
     <!-- Developer options: Stay awake, do not dim -->
     <string name="stay_awake_no_dim_title">Do not dim display</string>
     <string name="stay_awake_no_dim_summary">While Stay awake is on, keep the screen at full brightness instead of dimming it</string>
+    <!-- Display: Desaturated color mode -->
+    <string name="color_mode_option_desaturated">Desaturated</string>
+    <string name="color_mode_desaturated_saturation_title">Saturation</string>
+    <string name="color_mode_desaturated_saturation_start">Gray</string>
+    <string name="color_mode_desaturated_saturation_end">Near natural</string>
+    <string name="color_mode_desaturated_contrast_title">Contrast</string>
+    <string name="color_mode_desaturated_contrast_start">Normal</string>
+    <string name="color_mode_desaturated_contrast_end">High</string>
 </resources>

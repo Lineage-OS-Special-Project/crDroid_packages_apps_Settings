@@ -15,8 +15,15 @@ package com.android.settings.display;
 
 import static android.hardware.display.ColorDisplayManager.COLOR_MODE_AUTOMATIC;
 import static android.hardware.display.ColorDisplayManager.COLOR_MODE_BOOSTED;
+import static android.hardware.display.ColorDisplayManager.COLOR_MODE_DESATURATED;
 import static android.hardware.display.ColorDisplayManager.COLOR_MODE_NATURAL;
 import static android.hardware.display.ColorDisplayManager.COLOR_MODE_SATURATED;
+import static android.hardware.display.ColorDisplayManager.DESATURATED_CONTRAST_DEFAULT;
+import static android.hardware.display.ColorDisplayManager.DESATURATED_CONTRAST_MAX;
+import static android.hardware.display.ColorDisplayManager.DESATURATED_CONTRAST_MIN;
+import static android.hardware.display.ColorDisplayManager.DESATURATED_SATURATION_DEFAULT;
+import static android.hardware.display.ColorDisplayManager.DESATURATED_SATURATION_MAX;
+import static android.hardware.display.ColorDisplayManager.DESATURATED_SATURATION_MIN;
 import static android.hardware.display.ColorDisplayManager.VENDOR_COLOR_MODE_RANGE_MAX;
 import static android.hardware.display.ColorDisplayManager.VENDOR_COLOR_MODE_RANGE_MIN;
 
@@ -33,6 +40,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.SearchIndexableResource;
+import android.provider.Settings;
 import android.provider.Settings.Secure;
 import android.util.Log;
 import android.view.View;
@@ -46,6 +54,7 @@ import androidx.preference.PreferenceScreen;
 import androidx.viewpager.widget.PagerAdapter;
 import androidx.viewpager.widget.ViewPager;
 
+import com.android.internal.util.ArrayUtils;
 import com.android.settings.R;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settings.widget.RadioButtonPickerFragment;
@@ -53,6 +62,7 @@ import com.android.settingslib.search.SearchIndexable;
 import com.android.settingslib.search.SearchIndexableRaw;
 import com.android.settingslib.widget.CandidateInfo;
 import com.android.settingslib.widget.LayoutPreference;
+import com.android.settingslib.widget.SliderPreference;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -66,6 +76,8 @@ import java.util.Map;
 public class ColorModePreferenceFragment extends RadioButtonPickerFragment {
 
     private static final String KEY_COLOR_MODE_PREFIX = "color_mode_";
+    private static final String KEY_DESATURATED_SATURATION = "desaturated_saturation";
+    private static final String KEY_DESATURATED_CONTRAST = "desaturated_contrast";
 
     private static final int COLOR_MODE_FALLBACK = COLOR_MODE_NATURAL;
 
@@ -87,6 +99,7 @@ public class ColorModePreferenceFragment extends RadioButtonPickerFragment {
 
     private ImageView[] mDotIndicators;
     private View[] mViewPagerImages;
+    private final List<SliderPreference> mDesaturatedSliders = new ArrayList<>();
 
     @Override
     public void onAttach(Context context) {
@@ -233,10 +246,57 @@ public class ColorModePreferenceFragment extends RadioButtonPickerFragment {
         super.updateCandidates();
 
         PreferenceScreen screen = getPreferenceScreen();
+        addDesaturatedSliders(screen);
         if (ColorDisplayManager.isColorTransformAccelerated(screen.getContext())
                 && screen.findPreference(KEY_DISPLAY_ENGINE_CATEGORY) == null) {
             getPreferenceManager().inflateFromResource(
                     screen.getContext(), R.xml.display_engine_settings, screen);
+        }
+    }
+
+    private void addDesaturatedSliders(PreferenceScreen screen) {
+        mDesaturatedSliders.clear();
+        if (!ArrayUtils.contains(ColorModeUtils.getAvailableColorModes(getContext()),
+                COLOR_MODE_DESATURATED)) {
+            return;
+        }
+        addDesaturatedSlider(screen, KEY_DESATURATED_SATURATION,
+                Settings.System.DISPLAY_DESATURATED_SATURATION, DESATURATED_SATURATION_MIN,
+                DESATURATED_SATURATION_MAX, DESATURATED_SATURATION_DEFAULT,
+                R.string.color_mode_desaturated_saturation_title,
+                R.string.color_mode_desaturated_saturation_start,
+                R.string.color_mode_desaturated_saturation_end);
+        addDesaturatedSlider(screen, KEY_DESATURATED_CONTRAST,
+                Settings.System.DISPLAY_DESATURATED_CONTRAST, DESATURATED_CONTRAST_MIN,
+                DESATURATED_CONTRAST_MAX, DESATURATED_CONTRAST_DEFAULT,
+                R.string.color_mode_desaturated_contrast_title,
+                R.string.color_mode_desaturated_contrast_start,
+                R.string.color_mode_desaturated_contrast_end);
+        updateDesaturatedSliders(getColorMode());
+    }
+
+    private void addDesaturatedSlider(PreferenceScreen screen, String key, String setting,
+            int min, int max, int defaultValue, int title, int textStart, int textEnd) {
+        final ContentResolver cr = getContext().getContentResolver();
+        final SliderPreference slider = new SliderPreference(screen.getContext());
+        slider.setKey(key);
+        slider.setPersistent(false);
+        slider.setTitle(title);
+        slider.setTextStart(textStart);
+        slider.setTextEnd(textEnd);
+        slider.setMin(min);
+        slider.setMax(max);
+        slider.setUpdatesContinuously(true);
+        slider.setOnPreferenceChangeListener((preference, newValue) ->
+                Settings.System.putInt(cr, setting, (Integer) newValue));
+        screen.addPreference(slider);
+        slider.setValue(Settings.System.getInt(cr, setting, defaultValue));
+        mDesaturatedSliders.add(slider);
+    }
+
+    private void updateDesaturatedSliders(int colorMode) {
+        for (SliderPreference slider : mDesaturatedSliders) {
+            slider.setVisible(colorMode == COLOR_MODE_DESATURATED);
         }
     }
 
@@ -277,6 +337,7 @@ public class ColorModePreferenceFragment extends RadioButtonPickerFragment {
         int colorMode = Integer.parseInt(key.substring(key.lastIndexOf("_") + 1));
         if (isValidColorMode(colorMode)) {
             setColorMode(colorMode);
+            updateDesaturatedSliders(colorMode);
         }
         return true;
     }
@@ -317,6 +378,7 @@ public class ColorModePreferenceFragment extends RadioButtonPickerFragment {
                 || colorMode == COLOR_MODE_BOOSTED
                 || colorMode == COLOR_MODE_SATURATED
                 || colorMode == COLOR_MODE_AUTOMATIC
+                || colorMode == COLOR_MODE_DESATURATED
                 || (colorMode >= VENDOR_COLOR_MODE_RANGE_MIN
                 && colorMode <= VENDOR_COLOR_MODE_RANGE_MAX);
     }

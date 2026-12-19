@@ -44,6 +44,7 @@ object ColorModeUtils {
                     colorMode == COLOR_MODE_BOOSTED ||
                     colorMode == COLOR_MODE_SATURATED ||
                     colorMode == COLOR_MODE_AUTOMATIC ||
+                    colorMode == COLOR_MODE_DESATURATED ||
                     (colorMode >= VENDOR_COLOR_MODE_RANGE_MIN &&
                             colorMode <= VENDOR_COLOR_MODE_RANGE_MAX)
         }
@@ -61,5 +62,5 @@ object ColorModeUtils {
 
     @JvmStatic
     fun getAvailableColorModes(context: Context): IntArray =
-        context.getResources().getIntArray(com.android.internal.R.array.config_availableColorModes)
+        ColorDisplayManager.getAvailableColorModes(context.resources)
 }
