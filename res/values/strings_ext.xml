@@ -3,6 +3,8 @@
     <string name="sandboxed_google_play">Sandboxed Google Play</string>
     <string name="sandboxed_google_play_work_profile">Sandboxed Google Play (work profile)</string>
 
+    <string name="exploit_protection_settings">Exploit protection</string>
+
     <string name="app_play_integrity_api">Play Integrity API</string>
     <string name="app_play_integrity_top_intro">The Play Integrity API allows services to verify properties of a device through their app. Most services only check for the basic integrity level. Some require the device or strong integrity level, which needs the unmodified stock OS on a device licensing Google Mobile Services. Apps can use the standard Android hardware attestation API to verify the hardware, OS and app instead.</string>
     <string name="app_play_integrity_contact_app_developer">Contact app developer</string>
