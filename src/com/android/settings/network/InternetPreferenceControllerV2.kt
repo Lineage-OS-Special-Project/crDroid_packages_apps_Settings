@@ -20,7 +20,7 @@ import android.content.Context
 import androidx.lifecycle.LifecycleOwner
 import androidx.preference.Preference
 import androidx.preference.PreferenceScreen
-import com.android.crdroid.utils.IconTinterUtils
+import com.android.losp.utils.IconTinterUtils
 import com.android.settings.R
 import com.android.settings.core.BasePreferenceController
 import com.android.settingslib.Utils
